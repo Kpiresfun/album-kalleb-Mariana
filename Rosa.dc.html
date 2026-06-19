@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  @keyframes rosa-bloom { 0% { transform: scale(.12) rotate(-30deg); opacity: 0; } 55% { opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+  @keyframes rosa-sway { 0%, 100% { transform: rotate(-2.6deg); } 50% { transform: rotate(2.6deg); } }
+  @keyframes rosa-leaf { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(7deg); } }
+  @keyframes rosa-stem { 0% { transform: scaleY(0); opacity: 0; } 100% { transform: scaleY(1); opacity: 1; } }
+</style>
+</helmet>
+
+<div style="display: inline-flex; flex-direction: column; align-items: center; justify-content: flex-start;">
+  <div style="position: relative; width: {{ size }}px; height: {{ size }}px; transform-origin: 50% 92%; animation: rosa-bloom 2.6s cubic-bezier(.2,.75,.2,1) both, rosa-sway 6.5s ease-in-out 2.6s infinite;">
+    <div style="position: absolute; inset: -22%; border-radius: 50%; background: radial-gradient(circle, rgba(226,59,77,.4), transparent 66%); filter: blur(7px);"></div>
+
+    <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(0deg);"></div>
+    <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(45deg);"></div>
+    <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(90deg);"></div>
+    <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(135deg);"></div>
+    <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(180deg);"></div>
+    <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(225deg);"></div>
+    <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(270deg);"></div>
+    <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(315deg);"></div>
+
+    <div style="position: absolute; left: 50%; top: 7%; width: 40%; height: 45%; margin-left: -20%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 18%, #f5879b 0%, #d8324a 46%, #94162a 92%); box-shadow: inset 0 -10px 16px -8px rgba(70,6,14,.7), inset 0 8px 12px -6px rgba(255,200,210,.5); transform: rotate(30deg);"></div>
+    <div style="position: absolute; left: 50%; top: 7%; width: 40%; height: 45%; margin-left: -20%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 18%, #f5879b 0%, #d8324a 46%, #94162a 92%); box-shadow: inset 0 -10px 16px -8px rgba(70,6,14,.7), inset 0 8px 12px -6px rgba(255,200,210,.5); transform: rotate(90deg);"></div>
+    <div style="position: absolute; left: 50%; top: 7%; width: 40%; height: 45%; margin-left: -20%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 18%, #f5879b 0%, #d8324a 46%, #94162a 92%); box-shadow: inset 0 -10px 16px -8px rgba(70,6,14,.7), inset 0 8px 12px -6px rgba(255,200,210,.5); transform: rotate(150deg);"></div>
+    <div style="position: absolute; left: 50%; top: 7%; width: 40%; height: 45%; margin-left: -20%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 18%, #f5879b 0%, #d8324a 46%, #94162a 92%); box-shadow: inset 0 -10px 16px -8px rgba(70,6,14,.7), inset 0 8px 12px -6px rgba(255,200,210,.5); transform: rotate(210deg);"></div>
+    <div style="position: absolute; left: 50%; top: 7%; width: 40%; height: 45%; margin-left: -20%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 18%, #f5879b 0%, #d8324a 46%, #94162a 92%); box-shadow: inset 0 -10px 16px -8px rgba(70,6,14,.7), inset 0 8px 12px -6px rgba(255,200,210,.5); transform: rotate(270deg);"></div>
+    <div style="position: absolute; left: 50%; top: 7%; width: 40%; height: 45%; margin-left: -20%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 18%, #f5879b 0%, #d8324a 46%, #94162a 92%); box-shadow: inset 0 -10px 16px -8px rgba(70,6,14,.7), inset 0 8px 12px -6px rgba(255,200,210,.5); transform: rotate(330deg);"></div>
+
+    <div style="position: absolute; left: 50%; top: 15%; width: 31%; height: 37%; margin-left: -15.5%; transform-origin: 50% 100%; border-radius: 50% 50% 48% 48% / 76% 76% 38% 38%; background: radial-gradient(120% 95% at 50% 22%, #fa9bad 0%, #df3a52 48%, #a01c30 94%); box-shadow: inset 0 -8px 12px -6px rgba(70,6,14,.7), inset 0 6px 10px -4px rgba(255,210,218,.55); transform: rotate(0deg);"></div>
+    <div style="position: absolute; left: 50%; top: 15%; width: 31%; height: 37%; margin-left: -15.5%; transform-origin: 50% 100%; border-radius: 50% 50% 48% 48% / 76% 76% 38% 38%; background: radial-gradient(120% 95% at 50% 22%, #fa9bad 0%, #df3a52 48%, #a01c30 94%); box-shadow: inset 0 -8px 12px -6px rgba(70,6,14,.7), inset 0 6px 10px -4px rgba(255,210,218,.55); transform: rotate(72deg);"></div>
+    <div style="position: absolute; left: 50%; top: 15%; width: 31%; height: 37%; margin-left: -15.5%; transform-origin: 50% 100%; border-radius: 50% 50% 48% 48% / 76% 76% 38% 38%; background: radial-gradient(120% 95% at 50% 22%, #fa9bad 0%, #df3a52 48%, #a01c30 94%); box-shadow: inset 0 -8px 12px -6px rgba(70,6,14,.7), inset 0 6px 10px -4px rgba(255,210,218,.55); transform: rotate(144deg);"></div>
+    <div style="position: absolute; left: 50%; top: 15%; width: 31%; height: 37%; margin-left: -15.5%; transform-origin: 50% 100%; border-radius: 50% 50% 48% 48% / 76% 76% 38% 38%; background: radial-gradient(120% 95% at 50% 22%, #fa9bad 0%, #df3a52 48%, #a01c30 94%); box-shadow: inset 0 -8px 12px -6px rgba(70,6,14,.7), inset 0 6px 10px -4px rgba(255,210,218,.55); transform: rotate(216deg);"></div>
+    <div style="position: absolute; left: 50%; top: 15%; width: 31%; height: 37%; margin-left: -15.5%; transform-origin: 50% 100%; border-radius: 50% 50% 48% 48% / 76% 76% 38% 38%; background: radial-gradient(120% 95% at 50% 22%, #fa9bad 0%, #df3a52 48%, #a01c30 94%); box-shadow: inset 0 -8px 12px -6px rgba(70,6,14,.7), inset 0 6px 10px -4px rgba(255,210,218,.55); transform: rotate(288deg);"></div>
+
+    <div style="position: absolute; left: 50%; top: 24%; width: 22%; height: 26%; margin-left: -11%; transform-origin: 50% 100%; border-radius: 50% 50% 50% 50% / 70% 70% 50% 50%; background: radial-gradient(circle at 50% 38%, #ffb8c4, #e2455c 56%, #9a172a); box-shadow: inset 0 6px 10px -4px rgba(255,212,220,.6), inset 0 -6px 10px -4px rgba(80,8,16,.7); transform: rotate(10deg);"></div>
+  </div>
+
+  <sc-if value="{{ stem }}" hint-placeholder-val="{{ true }}">
+    <div style="position: relative; width: 7px; height: {{ stemHeight }}px; margin-top: -3px; background: linear-gradient(90deg, #234d28, #57894c 50%, #234d28); border-radius: 4px; transform-origin: 50% 0; animation: rosa-stem 1.6s ease-out both;">
+      <div style="position: absolute; top: 26%; left: 6px; width: 46px; height: 26px; background: radial-gradient(circle at 28% 42%, #5fa251, #2d5c2d); border-radius: 0 100% 0 100%; transform-origin: left center; animation: rosa-leaf 5s ease-in-out infinite;"></div>
+      <div style="position: absolute; top: 46%; right: 6px; width: 40px; height: 23px; background: radial-gradient(circle at 72% 42%, #5fa251, #2d5c2d); border-radius: 100% 0 100% 0; transform-origin: right center; animation: rosa-leaf 5.6s ease-in-out .5s infinite;"></div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 240, &quot;height&quot;: 360 },
+  &quot;size&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 150, &quot;min&quot;: 40, &quot;max&quot;: 320, &quot;tsType&quot;: &quot;number&quot; },
+  &quot;stem&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; },
+  &quot;stemHeight&quot;: { &quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 120, &quot;min&quot;: 0, &quot;max&quot;: 320, &quot;tsType&quot;: &quot;number&quot; }
+}"></script>
+</body>
+</html>

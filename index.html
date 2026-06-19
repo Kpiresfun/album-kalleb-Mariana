@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="ext-resource-dependency" content="assets/musica.mp3" data-resource-id="musica">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital@0;1&family=Great+Vibes&family=Pinyon+Script&family=Tangerine:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; padding: 0; background: #070f24; }
+  * { box-sizing: border-box; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  @keyframes mar-shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 220% 50%; } }
+  @keyframes mar-float { 0% { transform: translateY(0); } 50% { transform: translateY(-26px); } 100% { transform: translateY(0); } }
+  @keyframes mar-twinkle { 0%, 100% { opacity: .12; } 50% { opacity: .8; } }
+  @keyframes mar-hint { 0% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; } 100% { opacity: .25; transform: translateY(9px); } }
+  @keyframes mar-glow { 0%, 100% { opacity: .5; } 50% { opacity: .9; } }
+  @keyframes mar-bloom { 0% { transform: scale(.12) rotate(-30deg); opacity: 0; } 55% { opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+  @keyframes mar-sway { 0%, 100% { transform: rotate(-2.6deg); } 50% { transform: rotate(2.6deg); } }
+  @keyframes mar-leaf { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(7deg); } }
+  @keyframes mar-stem { 0% { transform: scaleY(0); opacity: 0; } 100% { transform: scaleY(1); opacity: 1; } }
+  @keyframes mar-fall { 0% { transform: translate3d(0,-8vh,0) rotate(0deg); opacity: 0; } 8% { opacity: .85; } 88% { opacity: .85; } 100% { transform: translate3d(46px,108vh,0) rotate(340deg); opacity: 0; } }
+  @keyframes mar-fall-l { 0% { transform: translate3d(0,-8vh,0) rotate(0deg); opacity: 0; } 8% { opacity: .85; } 88% { opacity: .85; } 100% { transform: translate3d(-40px,108vh,0) rotate(-320deg); opacity: 0; } }
+  @keyframes mar-pulse { 0%, 100% { box-shadow: 0 20px 44px -18px rgba(0,0,0,.7), 0 0 0 0 rgba(202,162,77,.4), inset 0 0 0 1px rgba(255,248,224,.45); } 50% { box-shadow: 0 20px 44px -18px rgba(0,0,0,.7), 0 0 0 14px rgba(202,162,77,0), inset 0 0 0 1px rgba(255,248,224,.45); } }
+</style>
+</helmet>
+
+<div id="album" style="position: relative; background: radial-gradient(140% 120% at 50% -10%, #16264f 0%, #0b1733 46%, #070f24 100%); color: #cdc3ab; font-family: 'EB Garamond', serif; overflow-x: hidden; --gold: #caa24d; --gold-soft: #e7cd86; --gold-deep: #8a6a26; --name-font: 'Great Vibes', cursive;">
+
+  <div style="position: fixed; inset: 0; pointer-events: none; z-index: 0; background: radial-gradient(120% 80% at 50% 0%, rgba(58,84,150,.30), transparent 55%), radial-gradient(100% 70% at 50% 100%, rgba(5,11,28,.7), transparent 50%), radial-gradient(80% 60% at 50% 50%, transparent 60%, rgba(4,9,22,.55));"></div>
+
+  <div data-petals style="position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;">
+    <span style="position: absolute; top: 12%; left: 8%; width: 4px; height: 4px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 8px 1px var(--gold-soft); animation: mar-twinkle 5.5s ease-in-out infinite, mar-float 13s ease-in-out infinite;"></span>
+    <span style="position: absolute; top: 26%; left: 88%; width: 3px; height: 3px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 7px 1px var(--gold-soft); animation: mar-twinkle 6.5s ease-in-out infinite .8s, mar-float 16s ease-in-out infinite;"></span>
+    <span style="position: absolute; top: 44%; left: 18%; width: 2px; height: 2px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 6px 1px var(--gold-soft); animation: mar-twinkle 7s ease-in-out infinite 1.4s, mar-float 18s ease-in-out infinite;"></span>
+    <span style="position: absolute; top: 60%; left: 76%; width: 4px; height: 4px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 8px 1px var(--gold-soft); animation: mar-twinkle 5s ease-in-out infinite .4s, mar-float 14s ease-in-out infinite;"></span>
+    <span style="position: absolute; top: 73%; left: 30%; width: 3px; height: 3px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 7px 1px var(--gold-soft); animation: mar-twinkle 6s ease-in-out infinite 2s, mar-float 17s ease-in-out infinite;"></span>
+    <span style="position: absolute; top: 85%; left: 62%; width: 2px; height: 2px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 6px 1px var(--gold-soft); animation: mar-twinkle 7.5s ease-in-out infinite 1s, mar-float 19s ease-in-out infinite;"></span>
+    <span style="position: absolute; top: 33%; left: 50%; width: 3px; height: 3px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 7px 1px var(--gold-soft); animation: mar-twinkle 6.2s ease-in-out infinite 2.6s, mar-float 15s ease-in-out infinite;"></span>
+    <span style="position: absolute; top: 16%; left: 67%; width: 2px; height: 2px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 6px 1px var(--gold-soft); animation: mar-twinkle 5.8s ease-in-out infinite .2s, mar-float 20s ease-in-out infinite;"></span>
+    <span style="position: absolute; top: 54%; left: 41%; width: 3px; height: 3px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 7px 1px var(--gold-soft); animation: mar-twinkle 6.8s ease-in-out infinite 1.7s, mar-float 16s ease-in-out infinite;"></span>
+    <span style="position: absolute; top: 90%; left: 12%; width: 4px; height: 4px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 8px 1px var(--gold-soft); animation: mar-twinkle 5.3s ease-in-out infinite 1.2s, mar-float 18s ease-in-out infinite;"></span>
+    <span style="position: absolute; top: 6%; left: 38%; width: 2px; height: 2px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 6px 1px var(--gold-soft); animation: mar-twinkle 7.2s ease-in-out infinite .6s, mar-float 21s ease-in-out infinite;"></span>
+    <span style="position: absolute; top: 68%; left: 92%; width: 3px; height: 3px; border-radius: 50%; background: var(--gold-soft); box-shadow: 0 0 7px 1px var(--gold-soft); animation: mar-twinkle 6.4s ease-in-out infinite 2.3s, mar-float 17s ease-in-out infinite;"></span>
+  </div>
+
+  <div data-fall style="position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden;">
+    <span style="position: absolute; top: -7vh; left: 6%; width: 12px; height: 16px; background: radial-gradient(120% 120% at 32% 22%, #f0869b, #c01e34 72%); border-radius: 0 100% 0 100%; box-shadow: inset 0 0 4px rgba(120,8,20,.5); opacity: 0; animation: mar-fall 12s linear -2s infinite;"></span>
+    <span style="position: absolute; top: -7vh; left: 16%; width: 9px; height: 12px; background: radial-gradient(120% 120% at 32% 22%, #f3dca2, #caa24d 72%); border-radius: 0 100% 0 100%; box-shadow: inset 0 0 4px rgba(120,90,20,.5); opacity: 0; animation: mar-fall-l 15s linear -6s infinite;"></span>
+    <span style="position: absolute; top: -7vh; left: 27%; width: 14px; height: 18px; background: radial-gradient(120% 120% at 32% 22%, #f0869b, #c01e34 72%); border-radius: 0 100% 0 100%; box-shadow: inset 0 0 4px rgba(120,8,20,.5); opacity: 0; animation: mar-fall 10s linear -1s infinite;"></span>
+    <span style="position: absolute; top: -7vh; left: 38%; width: 8px; height: 11px; background: radial-gradient(120% 120% at 32% 22%, #f3dca2, #caa24d 72%); border-radius: 0 100% 0 100%; box-shadow: inset 0 0 4px rgba(120,90,20,.5); opacity: 0; animation: mar-fall-l 16s linear -9s infinite;"></span>
+    <span style="position: absolute; top: -7vh; left: 49%; width: 12px; height: 16px; background: radial-gradient(120% 120% at 32% 22%, #f0869b, #c01e34 72%); border-radius: 0 100% 0 100%; box-shadow: inset 0 0 4px rgba(120,8,20,.5); opacity: 0; animation: mar-fall 13s linear -4s infinite;"></span>
+    <span style="position: absolute; top: -7vh; left: 58%; width: 10px; height: 13px; background: radial-gradient(120% 120% at 32% 22%, #f0869b, #c01e34 72%); border-radius: 0 100% 0 100%; box-shadow: inset 0 0 4px rgba(120,8,20,.5); opacity: 0; animation: mar-fall-l 11s linear -7s infinite;"></span>
+    <span style="position: absolute; top: -7vh; left: 67%; width: 9px; height: 12px; background: radial-gradient(120% 120% at 32% 22%, #f3dca2, #caa24d 72%); border-radius: 0 100% 0 100%; box-shadow: inset 0 0 4px rgba(120,90,20,.5); opacity: 0; animation: mar-fall 14s linear -3s infinite;"></span>
+    <span style="position: absolute; top: -7vh; left: 76%; width: 13px; height: 17px; background: radial-gradient(120% 120% at 32% 22%, #f0869b, #c01e34 72%); border-radius: 0 100% 0 100%; box-shadow: inset 0 0 4px rgba(120,8,20,.5); opacity: 0; animation: mar-fall-l 12s linear -10s infinite;"></span>
+    <span style="position: absolute; top: -7vh; left: 85%; width: 8px; height: 11px; background: radial-gradient(120% 120% at 32% 22%, #f3dca2, #caa24d 72%); border-radius: 0 100% 0 100%; box-shadow: inset 0 0 4px rgba(120,90,20,.5); opacity: 0; animation: mar-fall 15s linear -5s infinite;"></span>
+    <span style="position: absolute; top: -7vh; left: 93%; width: 11px; height: 15px; background: radial-gradient(120% 120% at 32% 22%, #f0869b, #c01e34 72%); border-radius: 0 100% 0 100%; box-shadow: inset 0 0 4px rgba(120,8,20,.5); opacity: 0; animation: mar-fall-l 10s linear -8s infinite;"></span>
+    <span style="position: absolute; top: -7vh; left: 33%; width: 7px; height: 10px; background: radial-gradient(120% 120% at 32% 22%, #f3dca2, #caa24d 72%); border-radius: 0 100% 0 100%; box-shadow: inset 0 0 4px rgba(120,90,20,.5); opacity: 0; animation: mar-fall 17s linear -12s infinite;"></span>
+    <span style="position: absolute; top: -7vh; left: 71%; width: 12px; height: 16px; background: radial-gradient(120% 120% at 32% 22%, #f0869b, #c01e34 72%); border-radius: 0 100% 0 100%; box-shadow: inset 0 0 4px rgba(120,8,20,.5); opacity: 0; animation: mar-fall 13s linear -2s infinite;"></span>
+  </div>
+
+  <div data-beatglow style="position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(80% 55% at 50% 100%, rgba(202,162,77,0.5), transparent 70%); opacity: 0; mix-blend-mode: screen; will-change: opacity, transform;"></div>
+
+  <canvas data-eq style="position: fixed; left: 0; right: 0; bottom: 0; width: 100%; height: 90px; z-index: 1; pointer-events: none; opacity: .55;"></canvas>
+
+  <div data-music style="position: fixed; left: 18px; bottom: 18px; z-index: 30; display: flex; align-items: center; gap: 8px; padding: 8px 8px 8px 14px; border-radius: 999px; background: rgba(11,23,51,.72); border: 1px solid rgba(202,162,77,.45); box-shadow: 0 10px 30px -12px rgba(0,0,0,.7); backdrop-filter: blur(8px); font-family: 'EB Garamond', serif;">
+    <button data-music-toggle onClick="{{ toggleMusic }}" title="Tocar / pausar" style="display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; border: none; background: linear-gradient(150deg, var(--gold-soft), var(--gold) 50%, var(--gold-deep)); color: #0b1733; box-shadow: 0 4px 12px rgba(0,0,0,.35);">
+      <span data-music-icon style="font-size: 15px; line-height: 1;">▶</span>
+    </button>
+    <span data-music-label style="letter-spacing: .14em; text-transform: uppercase; font-size: 10px; color: var(--gold-soft); padding-right: 12px;">tocar música</span>
+  </div>
+
+  <div style="position: relative; z-index: 2;">
+
+    <!-- ============ PORTÃO: VOCÊ ESTÁ PRONTA? ============ -->
+    <section data-screen-label="Voce esta pronta" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 90px 24px;">
+      <div data-reveal="up" style="opacity: 0; transition: opacity 1.4s cubic-bezier(.22,.61,.21,1), transform 1.4s cubic-bezier(.22,.61,.21,1); display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 28px;">
+        <span style="display: block; width: 56px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold));"></span>
+        <span style="display: block; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);"></span>
+        <span style="display: block; width: 56px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent);"></span>
+      </div>
+      <p data-reveal="up" data-delay="120" style="opacity: 0; transition: opacity 1.4s cubic-bezier(.22,.61,.21,1), transform 1.4s cubic-bezier(.22,.61,.21,1); margin: 0 0 18px; font-family: 'EB Garamond', serif; letter-spacing: .46em; text-transform: uppercase; font-size: 13px; color: var(--gold); padding-left: .46em;">antes de começar</p>
+      <h1 data-reveal="up" data-delay="240" style="opacity: 0; transition: opacity 1.6s cubic-bezier(.22,.61,.21,1), transform 1.6s cubic-bezier(.22,.61,.21,1); margin: 0 0 4px; padding-bottom: .08em; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: clamp(44px, 8.5vw, 100px); line-height: 1.16; color: #ece2cc; text-wrap: balance;">Você está pronta?</h1>
+      <p data-reveal="up" data-delay="380" style="opacity: 0; transition: opacity 1.5s cubic-bezier(.22,.61,.21,1), transform 1.5s cubic-bezier(.22,.61,.21,1); margin: 26px 0 46px; max-width: 560px; font-size: clamp(17px, 2.6vw, 22px); line-height: 1.8; color: #c6bca5; text-wrap: pretty;">Respira fundo. Eu preparei cada cantinho disto com muito carinho — e tudo aqui é sobre você.</p>
+      <button data-reveal="scale" data-delay="520" onClick="{{ begin }}" style="opacity: 0; cursor: pointer; font-family: 'EB Garamond', serif; letter-spacing: .28em; text-transform: uppercase; font-size: 14px; color: #0b1733; background: linear-gradient(150deg, var(--gold-soft), var(--gold) 50%, var(--gold-deep)); border: none; padding: 19px 48px; border-radius: 2px; animation: mar-pulse 3.2s ease-in-out infinite; transition: opacity 1.5s cubic-bezier(.22,.61,.21,1), transform .35s ease, filter .35s ease;" style-hover="transform: translateY(-2px); filter: brightness(1.07);">Estou pronta</button>
+    </section>
+
+    <!-- ============ CAPA ============ -->
+    <section id="capa" data-screen-label="Capa" style="min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 90px 24px 120px;">
+      <div style="position: absolute; left: 1.5%; bottom: 7%; opacity: .85; transform: rotate(-15deg); pointer-events: none; z-index: 0;">
+        <dc-import name="Rosa" size="74" stem="{{ true }}" stem-height="150" hint-size="120px,230px"></dc-import>
+      </div>
+      <div style="position: absolute; right: 1.5%; bottom: 13%; opacity: .85; transform: rotate(18deg) scaleX(-1); pointer-events: none; z-index: 0;">
+        <dc-import name="Rosa" size="62" stem="{{ true }}" stem-height="120" hint-size="100px,190px"></dc-import>
+      </div>
+      <div data-reveal="up" style="opacity: 0; transition: opacity 1.4s cubic-bezier(.22,.61,.21,1), transform 1.4s cubic-bezier(.22,.61,.21,1); position: relative; z-index: 2;">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 26px;">
+          <span style="display: block; width: 64px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold));"></span>
+          <span style="display: block; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);"></span>
+          <span style="display: block; width: 64px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent);"></span>
+        </div>
+        <p style="margin: 0; font-family: 'EB Garamond', serif; letter-spacing: .46em; text-transform: uppercase; font-size: 13px; color: var(--gold); padding-left: .46em;">para a minha</p>
+      </div>
+
+      <h2 data-reveal="up" data-delay="200" style="opacity: 0; transition: opacity 1.6s cubic-bezier(.22,.61,.21,1), transform 1.6s cubic-bezier(.22,.61,.21,1); margin: 4px 0 0; padding: 0 .18em .16em; overflow: visible; white-space: nowrap; font-family: var(--name-font); font-weight: 400; font-size: clamp(54px, 12.5vw, 150px); line-height: 1.2; background: linear-gradient(100deg, var(--gold-deep), var(--gold-soft), #fff6da, var(--gold-soft), var(--gold-deep)); background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: mar-shimmer 8s linear infinite; filter: drop-shadow(0 8px 24px rgba(0,0,0,.4));">Mariana</h2>
+
+      <p data-reveal="up" data-delay="360" style="opacity: 0; transition: opacity 1.5s cubic-bezier(.22,.61,.21,1), transform 1.5s cubic-bezier(.22,.61,.21,1); margin: 14px 0 44px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(20px, 3vw, 30px); color: #e3d9c2; letter-spacing: .01em;">um cantinho feito só pra você</p>
+
+      <div data-reveal="scale" data-delay="500" style="opacity: 0; transition: opacity 1.6s cubic-bezier(.22,.61,.21,1), transform 1.6s cubic-bezier(.22,.61,.21,1); position: relative; padding: 12px; border-radius: 3px; background: linear-gradient(150deg, var(--gold-soft), var(--gold) 45%, var(--gold-deep)); box-shadow: 0 44px 80px -32px rgba(0,0,0,.75), inset 0 0 0 1px rgba(255,248,224,.4);">
+        <div style="padding: 8px; background: #0b1733; box-shadow: inset 0 0 0 1px rgba(202,162,77,.55);">
+          <img src="assets/cover.jpg" alt="Mariana" style="display: block; width: clamp(230px, 60vw, 300px); height: clamp(300px, 78vw, 390px); object-fit: cover;">
+        </div>
+      </div>
+
+      <div style="position: absolute; bottom: 38px; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: mar-hint 2.6s ease-in-out infinite;">
+        <span style="font-family: 'EB Garamond', serif; letter-spacing: .34em; text-transform: uppercase; font-size: 11px; color: var(--gold);">role devagar</span>
+        <span style="display: block; width: 1px; height: 40px; background: linear-gradient(var(--gold), transparent);"></span>
+      </div>
+    </section>
+
+    <!-- ============ ABERTURA ============ -->
+    <section data-screen-label="Abertura" style="padding: clamp(80px, 13vh, 150px) 24px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+      <div data-reveal="scale" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); display: flex; align-items: center; gap: 10px; margin-bottom: 36px;">
+        <span style="display: block; width: 40px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold));"></span>
+        <span style="display: block; width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg);"></span>
+        <span style="display: block; width: 13px; height: 13px; border: 1px solid var(--gold); border-radius: 50%; position: relative;"></span>
+        <span style="display: block; width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg);"></span>
+        <span style="display: block; width: 40px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent);"></span>
+      </div>
+      <p data-reveal="up" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); max-width: 740px; text-align: center; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(26px, 4vw, 40px); line-height: 1.5; color: #e3d9c2; text-wrap: pretty;">Eu não sei escrever bonito. Mas sei exatamente o que sinto quando penso em você. Então juntei aqui um pouco disso, sem pressa e do meu jeito. Role devagar, <em style="font-style: italic; color: var(--gold-soft);">minha princesa</em>.</p>
+    </section>
+
+    <!-- ============ QUANDO EU REPAREI EM VOCÊ ============ -->
+    <section data-screen-label="Quando reparei em voce" style="padding: clamp(60px, 9vh, 110px) 24px;">
+      <div style="width: min(1080px, 92vw); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(36px, 6vw, 80px);">
+        <div data-reveal="left" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); flex: 1 1 320px; max-width: 380px; padding: 12px; border-radius: 3px; background: linear-gradient(150deg, var(--gold-soft), var(--gold) 45%, var(--gold-deep)); box-shadow: 0 44px 80px -34px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,248,224,.4);">
+          <div style="padding: 8px; background: #0b1733; box-shadow: inset 0 0 0 1px rgba(202,162,77,.55);">
+            <img src="assets/begin.jpg" alt="" style="display: block; width: 100%; height: auto;">
+          </div>
+        </div>
+        <div data-reveal="right" data-delay="160" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); flex: 1 1 320px; max-width: 440px;">
+          <p style="margin: 0 0 14px; font-family: 'EB Garamond', serif; letter-spacing: .42em; text-transform: uppercase; font-size: 12px; color: var(--gold);">quando eu reparei em você</p>
+          <h3 style="margin: 0 0 20px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(34px, 5.4vw, 58px); line-height: 1.08; color: #ece2cc;">O dia em que você virou a minha <em style="font-style: italic; color: var(--gold-soft);">pessoa preferida</em></h3>
+          <p style="margin: 0; font-size: clamp(17px, 2.4vw, 21px); line-height: 1.85; color: #c6bca5;">Não foi nada planejado. Foi a sua risada, o jeito como você fala das coisas que ama, a forma como o mundo de repente ficou mais bonito perto de você. Quando vi, já não conseguia mais te tirar dos meus pensamentos.</p>
+          <p style="margin: 26px 0 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 19px; color: var(--gold-soft);">— e nunca mais foi igual</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FOTO FULL-BLEED + FRASE ============ -->
+    <section data-screen-label="Frase admiracao" style="position: relative; width: 100%; margin: clamp(40px, 7vh, 90px) 0 clamp(64px, 9vh, 110px); aspect-ratio: 16 / 9;">
+      <img src="assets/bleed.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 2px;">
+      <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(7,15,36,.6), rgba(7,15,36,.15) 38%, rgba(7,15,36,.88));"></div>
+      <div data-reveal="scale" style="opacity: 0; transition: opacity 1.5s cubic-bezier(.22,.61,.21,1), transform 1.5s cubic-bezier(.22,.61,.21,1); position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; pointer-events: none;">
+        <span style="font-family: 'Cormorant Garamond', serif; font-size: 64px; line-height: 0; color: var(--gold); height: 30px;">“</span>
+        <p style="margin: 0; max-width: 780px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 500; font-size: clamp(28px, 5vw, 52px); line-height: 1.3; color: #f3ecda; text-shadow: 0 4px 30px rgba(0,0,0,.6); text-wrap: balance;">Você é a pessoa mais linda que eu já tive a sorte de conhecer.</p>
+      </div>
+    </section>
+
+    <!-- ============ PROTEÇÃO ============ -->
+    <section data-screen-label="Protecao" style="padding: clamp(60px, 9vh, 110px) 24px;">
+      <div style="width: min(1080px, 92vw); margin: 0 auto; display: flex; flex-wrap: wrap-reverse; align-items: center; justify-content: center; gap: clamp(36px, 6vw, 80px);">
+        <div data-reveal="left" data-delay="160" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); flex: 1 1 320px; max-width: 440px;">
+          <p style="margin: 0 0 14px; font-family: 'EB Garamond', serif; letter-spacing: .42em; text-transform: uppercase; font-size: 12px; color: var(--gold);">proteção</p>
+          <h3 style="margin: 0 0 20px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(34px, 5.4vw, 58px); line-height: 1.08; color: #ece2cc;">Quero ser o seu <em style="font-style: italic; color: var(--gold-soft);">porto seguro</em></h3>
+          <p style="margin: 0; font-size: clamp(17px, 2.4vw, 21px); line-height: 1.85; color: #c6bca5;">Que você nunca tenha medo de ser exatamente quem é perto de mim. Quero ser o lugar onde você descansa quando o dia foi pesado, o abraço que segura sem apertar, a mão que segura a sua sem te puxar. Comigo, você pode baixar a guarda — do resto, eu cuido.</p>
+        </div>
+        <div data-reveal="right" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); flex: 1 1 360px; max-width: 480px; padding: 12px; border-radius: 3px; background: linear-gradient(150deg, var(--gold-soft), var(--gold) 45%, var(--gold-deep)); box-shadow: 0 44px 80px -34px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,248,224,.4);">
+          <div style="padding: 8px; background: #0b1733; box-shadow: inset 0 0 0 1px rgba(202,162,77,.55);">
+            <img src="assets/protect.jpg" alt="" style="display: block; width: 100%; height: auto;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRIO DE FOTOS ============ -->
+    <section data-screen-label="Pequenos instantes" style="padding: clamp(60px, 9vh, 120px) 24px;">
+      <div data-reveal="up" style="opacity: 0; transition: opacity 1.2s cubic-bezier(.22,.61,.21,1), transform 1.2s cubic-bezier(.22,.61,.21,1); text-align: center; margin-bottom: clamp(40px, 6vw, 64px);">
+        <p style="margin: 0 0 12px; font-family: 'EB Garamond', serif; letter-spacing: .42em; text-transform: uppercase; font-size: 12px; color: var(--gold);">pequenos instantes</p>
+        <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 6vw, 62px); color: #ece2cc;">Cada detalhe seu vale ouro</h3>
+      </div>
+      <div style="width: min(1100px, 94vw); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: clamp(20px, 3vw, 36px);">
+        <sc-for list="{{ pequenosMedia }}" as="m" hint-placeholder-count="9">
+          <div data-reveal="up" style="opacity: 0; transition: opacity 1.2s cubic-bezier(.22,.61,.21,1), transform 1.2s cubic-bezier(.22,.61,.21,1); flex: 1 1 280px; max-width: 340px; padding: 10px; border-radius: 3px; background: linear-gradient(150deg, var(--gold-soft), var(--gold) 45%, var(--gold-deep)); box-shadow: 0 36px 64px -30px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,248,224,.4);">
+            <div style="padding: 7px; background: #0b1733; box-shadow: inset 0 0 0 1px rgba(202,162,77,.5);">
+              <sc-if value="{{ m.video }}" hint-placeholder-val="{{ false }}">
+                <video data-src="{{ m.src }}" muted loop autoplay playsinline preload="metadata" style="display: block; width: 100%; height: auto;"></video>
+              </sc-if>
+              <sc-if value="{{ m.img }}" hint-placeholder-val="{{ true }}">
+                <img src="{{ m.src }}" alt="" loading="lazy" style="display: block; width: 100%; height: auto;">
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- ============ CUIDADO ============ -->
+    <section data-screen-label="Cuidado" style="padding: clamp(70px, 11vh, 140px) 24px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+      <p data-reveal="up" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); margin: 0 0 14px; font-family: 'EB Garamond', serif; letter-spacing: .42em; text-transform: uppercase; font-size: 12px; color: var(--gold);">cuidado</p>
+      <h3 data-reveal="up" data-delay="100" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); margin: 0 0 26px; max-width: 720px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(34px, 5.5vw, 60px); line-height: 1.1; color: #ece2cc; text-wrap: balance;">Cuidar de você seria um privilégio</h3>
+      <p data-reveal="up" data-delay="200" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); margin: 0 0 20px; max-width: 620px; font-size: clamp(17px, 2.4vw, 21px); line-height: 1.85; color: #c6bca5; text-wrap: pretty;">Não acho que cuidar de alguém seja obrigação. É escolha — e eu escolheria você todos os dias, nas coisas grandes e nas pequenas. Lembrar do que te faz bem, respeitar o seu tempo, comemorar as suas vitórias como se fossem minhas.</p>
+      <p data-reveal="up" data-delay="300" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); margin: 0; max-width: 620px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(20px, 3vw, 28px); line-height: 1.5; color: #e3d9c2; text-wrap: pretty;">Pode contar comigo, meu bem. De perto ou de longe, em silêncio ou em palavras — eu vou estar aqui.</p>
+    </section>
+
+    <!-- ============ A ROSA ENCANTADA ============ -->
+    <section data-screen-label="A rosa encantada" style="padding: clamp(80px, 13vh, 160px) 24px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+      <div data-reveal="scale" style="opacity: 0; transition: opacity 1.6s cubic-bezier(.22,.61,.21,1), transform 1.6s cubic-bezier(.22,.61,.21,1); position: relative; width: min(340px, 84vw);">
+        <div style="position: absolute; left: 50%; top: 44%; transform: translate(-50%,-50%); width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(circle, rgba(155,28,46,.4), rgba(202,162,77,.16) 45%, transparent 70%); filter: blur(8px); animation: mar-glow 6s ease-in-out infinite;"></div>
+        <div style="position: relative; height: clamp(380px, 86vw, 440px); display: flex; align-items: flex-end; justify-content: center;">
+          <div style="position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; height: clamp(330px, 82vw, 400px); padding-top: clamp(18px, 5vw, 32px);">
+            <div style="position: relative; width: clamp(120px, 31vw, 150px); height: clamp(120px, 31vw, 150px); transform-origin: 50% 92%; animation: mar-bloom 2.6s cubic-bezier(.2,.75,.2,1) both, mar-sway 6.5s ease-in-out 2.6s infinite;">
+              <div style="position: absolute; inset: -22%; border-radius: 50%; background: radial-gradient(circle, rgba(226,59,77,.45), transparent 66%); filter: blur(7px);"></div>
+              <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(0deg);"></div>
+              <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(45deg);"></div>
+              <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(90deg);"></div>
+              <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(135deg);"></div>
+              <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(180deg);"></div>
+              <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(225deg);"></div>
+              <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(270deg);"></div>
+              <div style="position: absolute; left: 50%; top: 0; width: 46%; height: 50%; margin-left: -23%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 16%, #ef6f86 0%, #cf2236 44%, #84111f 90%); box-shadow: inset 0 -12px 20px -10px rgba(70,6,14,.75), inset 0 10px 16px -8px rgba(255,190,200,.45); transform: rotate(315deg);"></div>
+              <div style="position: absolute; left: 50%; top: 7%; width: 40%; height: 45%; margin-left: -20%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 18%, #f5879b 0%, #d8324a 46%, #94162a 92%); box-shadow: inset 0 -10px 16px -8px rgba(70,6,14,.7), inset 0 8px 12px -6px rgba(255,200,210,.5); transform: rotate(30deg);"></div>
+              <div style="position: absolute; left: 50%; top: 7%; width: 40%; height: 45%; margin-left: -20%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 18%, #f5879b 0%, #d8324a 46%, #94162a 92%); box-shadow: inset 0 -10px 16px -8px rgba(70,6,14,.7), inset 0 8px 12px -6px rgba(255,200,210,.5); transform: rotate(90deg);"></div>
+              <div style="position: absolute; left: 50%; top: 7%; width: 40%; height: 45%; margin-left: -20%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 18%, #f5879b 0%, #d8324a 46%, #94162a 92%); box-shadow: inset 0 -10px 16px -8px rgba(70,6,14,.7), inset 0 8px 12px -6px rgba(255,200,210,.5); transform: rotate(150deg);"></div>
+              <div style="position: absolute; left: 50%; top: 7%; width: 40%; height: 45%; margin-left: -20%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 18%, #f5879b 0%, #d8324a 46%, #94162a 92%); box-shadow: inset 0 -10px 16px -8px rgba(70,6,14,.7), inset 0 8px 12px -6px rgba(255,200,210,.5); transform: rotate(210deg);"></div>
+              <div style="position: absolute; left: 50%; top: 7%; width: 40%; height: 45%; margin-left: -20%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 18%, #f5879b 0%, #d8324a 46%, #94162a 92%); box-shadow: inset 0 -10px 16px -8px rgba(70,6,14,.7), inset 0 8px 12px -6px rgba(255,200,210,.5); transform: rotate(270deg);"></div>
+              <div style="position: absolute; left: 50%; top: 7%; width: 40%; height: 45%; margin-left: -20%; transform-origin: 50% 100%; border-radius: 50% 50% 46% 46% / 78% 78% 36% 36%; background: radial-gradient(120% 95% at 50% 18%, #f5879b 0%, #d8324a 46%, #94162a 92%); box-shadow: inset 0 -10px 16px -8px rgba(70,6,14,.7), inset 0 8px 12px -6px rgba(255,200,210,.5); transform: rotate(330deg);"></div>
+              <div style="position: absolute; left: 50%; top: 15%; width: 31%; height: 37%; margin-left: -15.5%; transform-origin: 50% 100%; border-radius: 50% 50% 48% 48% / 76% 76% 38% 38%; background: radial-gradient(120% 95% at 50% 22%, #fa9bad 0%, #df3a52 48%, #a01c30 94%); box-shadow: inset 0 -8px 12px -6px rgba(70,6,14,.7), inset 0 6px 10px -4px rgba(255,210,218,.55); transform: rotate(0deg);"></div>
+              <div style="position: absolute; left: 50%; top: 15%; width: 31%; height: 37%; margin-left: -15.5%; transform-origin: 50% 100%; border-radius: 50% 50% 48% 48% / 76% 76% 38% 38%; background: radial-gradient(120% 95% at 50% 22%, #fa9bad 0%, #df3a52 48%, #a01c30 94%); box-shadow: inset 0 -8px 12px -6px rgba(70,6,14,.7), inset 0 6px 10px -4px rgba(255,210,218,.55); transform: rotate(72deg);"></div>
+              <div style="position: absolute; left: 50%; top: 15%; width: 31%; height: 37%; margin-left: -15.5%; transform-origin: 50% 100%; border-radius: 50% 50% 48% 48% / 76% 76% 38% 38%; background: radial-gradient(120% 95% at 50% 22%, #fa9bad 0%, #df3a52 48%, #a01c30 94%); box-shadow: inset 0 -8px 12px -6px rgba(70,6,14,.7), inset 0 6px 10px -4px rgba(255,210,218,.55); transform: rotate(144deg);"></div>
+              <div style="position: absolute; left: 50%; top: 15%; width: 31%; height: 37%; margin-left: -15.5%; transform-origin: 50% 100%; border-radius: 50% 50% 48% 48% / 76% 76% 38% 38%; background: radial-gradient(120% 95% at 50% 22%, #fa9bad 0%, #df3a52 48%, #a01c30 94%); box-shadow: inset 0 -8px 12px -6px rgba(70,6,14,.7), inset 0 6px 10px -4px rgba(255,210,218,.55); transform: rotate(216deg);"></div>
+              <div style="position: absolute; left: 50%; top: 15%; width: 31%; height: 37%; margin-left: -15.5%; transform-origin: 50% 100%; border-radius: 50% 50% 48% 48% / 76% 76% 38% 38%; background: radial-gradient(120% 95% at 50% 22%, #fa9bad 0%, #df3a52 48%, #a01c30 94%); box-shadow: inset 0 -8px 12px -6px rgba(70,6,14,.7), inset 0 6px 10px -4px rgba(255,210,218,.55); transform: rotate(288deg);"></div>
+              <div style="position: absolute; left: 50%; top: 24%; width: 22%; height: 26%; margin-left: -11%; transform-origin: 50% 100%; border-radius: 50% 50% 50% 50% / 70% 70% 50% 50%; background: radial-gradient(circle at 50% 38%, #ffb8c4, #e2455c 56%, #9a172a); box-shadow: inset 0 6px 10px -4px rgba(255,212,220,.6), inset 0 -6px 10px -4px rgba(80,8,16,.7); transform: rotate(10deg);"></div>
+            </div>
+            <div style="position: relative; width: 7px; flex: 1; min-height: 86px; margin-top: -3px; background: linear-gradient(90deg, #234d28, #57894c 50%, #234d28); border-radius: 4px; transform-origin: 50% 0; animation: mar-stem 1.6s ease-out both;">
+              <div style="position: absolute; top: 26%; left: 6px; width: clamp(34px, 10vw, 48px); height: clamp(20px, 6vw, 27px); background: radial-gradient(circle at 28% 42%, #5fa251, #2d5c2d); border-radius: 0 100% 0 100%; transform-origin: left center; animation: mar-leaf 5s ease-in-out infinite;"></div>
+              <div style="position: absolute; top: 46%; right: 6px; width: clamp(30px, 9vw, 42px); height: clamp(18px, 5.5vw, 24px); background: radial-gradient(circle at 72% 42%, #5fa251, #2d5c2d); border-radius: 100% 0 100% 0; transform-origin: right center; animation: mar-leaf 5.6s ease-in-out .5s infinite;"></div>
+            </div>
+          </div>
+          <div style="position: absolute; left: 50%; top: 0; transform: translateX(-50%); width: clamp(230px, 66vw, 280px); height: clamp(360px, 84vw, 420px); border-radius: 50% 50% 46% 46% / 62% 62% 40% 40%; background: linear-gradient(115deg, rgba(255,255,255,.16), rgba(255,255,255,.02) 40%, rgba(255,255,255,.08)); border: 1px solid rgba(231,205,134,.4); box-shadow: inset 26px 0 50px -28px rgba(255,255,255,.55), inset -14px 0 36px -16px rgba(255,255,255,.22), 0 30px 60px -30px rgba(0,0,0,.6); pointer-events: none;"></div>
+        </div>
+        <div style="height: 22px; width: clamp(190px, 56vw, 240px); margin: -4px auto 0; background: linear-gradient(var(--gold-soft), var(--gold-deep)); border-radius: 7px 7px 5px 5px; box-shadow: 0 18px 30px -14px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,248,224,.5);"></div>
+        <div style="height: 14px; width: clamp(240px, 70vw, 300px); margin: 4px auto 0; background: linear-gradient(var(--gold), var(--gold-deep)); border-radius: 9px; box-shadow: 0 16px 26px -14px rgba(0,0,0,.6);"></div>
+      </div>
+
+      <p data-reveal="up" data-delay="180" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); margin: 56px 0 14px; font-family: 'EB Garamond', serif; letter-spacing: .42em; text-transform: uppercase; font-size: 12px; color: var(--gold);">a rosa que não conhece inverno</p>
+      <h3 data-reveal="up" data-delay="260" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); margin: 0 0 22px; max-width: 640px; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(34px, 5.5vw, 58px); line-height: 1.1; color: #ece2cc; text-wrap: balance;">Há sentimentos que o tempo não desbota</h3>
+      <p data-reveal="up" data-delay="340" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); margin: 0; max-width: 580px; font-size: clamp(17px, 2.4vw, 21px); line-height: 1.85; color: #c6bca5; text-wrap: pretty;">O que eu sinto por você é assim: cresce devagar, com raiz funda, e não tem última pétala. Enquanto houver tempo, vai continuar florescendo.</p>
+    </section>
+
+    <!-- ============ GALERIA DOS BUQUÊS ============ -->
+    <section data-screen-label="Os buques que te dei" style="padding: clamp(70px, 11vh, 150px) 24px;">
+      <div data-reveal="up" style="opacity: 0; transition: opacity 1.2s cubic-bezier(.22,.61,.21,1), transform 1.2s cubic-bezier(.22,.61,.21,1); text-align: center; margin-bottom: clamp(40px, 6vw, 64px);">
+        <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 22px;">
+          <span style="display: block; width: 54px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold));"></span>
+          <span style="display: block; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg);"></span>
+          <span style="display: block; width: 22px; height: 1px; background: var(--gold);"></span>
+          <span style="display: block; width: 9px; height: 9px; border: 1px solid var(--gold); transform: rotate(45deg);"></span>
+          <span style="display: block; width: 22px; height: 1px; background: var(--gold);"></span>
+          <span style="display: block; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg);"></span>
+          <span style="display: block; width: 54px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent);"></span>
+        </div>
+        <p style="margin: 0 0 12px; font-family: 'EB Garamond', serif; letter-spacing: .42em; text-transform: uppercase; font-size: 12px; color: var(--gold);">flores &amp; você</p>
+        <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 6vw, 62px); color: #ece2cc;">Os buquês que já te dei</h3>
+        <p style="margin: 18px auto 0; max-width: 580px; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.75; color: #c6bca5; text-wrap: pretty;">Cada flor foi um pedaçinho do que eu nem sempre sei dizer. Guardei aqui todas elas — e você, ainda mais linda ao lado de cada uma.</p>
+      </div>
+      <div style="width: min(1120px, 94vw); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: start; gap: clamp(18px, 2.6vw, 30px);">
+        <sc-for list="{{ buquesMedia }}" as="m" hint-placeholder-count="11">
+          <div data-reveal="up" style="opacity: 0; transition: opacity 1.1s cubic-bezier(.22,.61,.21,1), transform 1.1s cubic-bezier(.22,.61,.21,1); padding: 10px; border-radius: 3px; background: linear-gradient(150deg, var(--gold-soft), var(--gold) 45%, var(--gold-deep)); box-shadow: 0 32px 60px -30px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,248,224,.4);">
+            <div style="padding: 7px; background: #0b1733; box-shadow: inset 0 0 0 1px rgba(202,162,77,.5);">
+              <sc-if value="{{ m.video }}" hint-placeholder-val="{{ false }}">
+                <video data-src="{{ m.src }}" muted loop autoplay playsinline preload="metadata" style="display: block; width: 100%; height: auto;"></video>
+              </sc-if>
+              <sc-if value="{{ m.img }}" hint-placeholder-val="{{ true }}">
+                <img src="{{ m.src }}" alt="" loading="lazy" style="display: block; width: 100%; height: auto;">
+              </sc-if>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- ============ AS MINHAS PROMESSAS ============ -->
+    <section data-screen-label="Promessas" style="padding: clamp(70px, 11vh, 140px) 24px; display: flex; flex-direction: column; align-items: center;">
+      <div data-reveal="up" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); text-align: center; margin-bottom: clamp(36px, 5vw, 56px);">
+        <p style="margin: 0 0 12px; font-family: 'EB Garamond', serif; letter-spacing: .42em; text-transform: uppercase; font-size: 12px; color: var(--gold);">as minhas promessas</p>
+        <h3 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: clamp(36px, 6vw, 62px); color: #ece2cc;">O que eu prometo a você</h3>
+      </div>
+      <div style="width: min(640px, 92vw); display: flex; flex-direction: column; gap: 4px;">
+        <div data-reveal="up" data-delay="80" style="opacity: 0; transition: opacity 1.1s cubic-bezier(.22,.61,.21,1), transform 1.1s cubic-bezier(.22,.61,.21,1); display: flex; align-items: center; gap: 18px; padding: 18px 4px; border-bottom: 1px solid rgba(202,162,77,.18);">
+          <span style="flex: none; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);"></span>
+          <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 3vw, 28px); line-height: 1.4; color: #e3d9c2;">Prometo te ouvir — inclusive no que você não diz.</p>
+        </div>
+        <div data-reveal="up" data-delay="160" style="opacity: 0; transition: opacity 1.1s cubic-bezier(.22,.61,.21,1), transform 1.1s cubic-bezier(.22,.61,.21,1); display: flex; align-items: center; gap: 18px; padding: 18px 4px; border-bottom: 1px solid rgba(202,162,77,.18);">
+          <span style="flex: none; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);"></span>
+          <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 3vw, 28px); line-height: 1.4; color: #e3d9c2;">Prometo te respeitar, sempre e em tudo.</p>
+        </div>
+        <div data-reveal="up" data-delay="240" style="opacity: 0; transition: opacity 1.1s cubic-bezier(.22,.61,.21,1), transform 1.1s cubic-bezier(.22,.61,.21,1); display: flex; align-items: center; gap: 18px; padding: 18px 4px; border-bottom: 1px solid rgba(202,162,77,.18);">
+          <span style="flex: none; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);"></span>
+          <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 3vw, 28px); line-height: 1.4; color: #e3d9c2;">Prometo te proteger.</p>
+        </div>
+        <div data-reveal="up" data-delay="320" style="opacity: 0; transition: opacity 1.1s cubic-bezier(.22,.61,.21,1), transform 1.1s cubic-bezier(.22,.61,.21,1); display: flex; align-items: center; gap: 18px; padding: 18px 4px; border-bottom: 1px solid rgba(202,162,77,.18);">
+          <span style="flex: none; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);"></span>
+          <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 3vw, 28px); line-height: 1.4; color: #e3d9c2;">Prometo ter paciência nos dias difíceis.</p>
+        </div>
+        <div data-reveal="up" data-delay="400" style="opacity: 0; transition: opacity 1.1s cubic-bezier(.22,.61,.21,1), transform 1.1s cubic-bezier(.22,.61,.21,1); display: flex; align-items: center; gap: 18px; padding: 18px 4px; border-bottom: 1px solid rgba(202,162,77,.18);">
+          <span style="flex: none; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);"></span>
+          <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: clamp(20px, 3vw, 28px); line-height: 1.4; color: #e3d9c2;">Prometo estar por perto quando você precisar.</p>
+        </div>
+        <div data-reveal="up" data-delay="480" style="opacity: 0; transition: opacity 1.1s cubic-bezier(.22,.61,.21,1), transform 1.1s cubic-bezier(.22,.61,.21,1); display: flex; align-items: center; gap: 18px; padding: 18px 4px;">
+          <span style="flex: none; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);"></span>
+          <p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(21px, 3.1vw, 30px); line-height: 1.4; color: var(--gold-soft);">E te prometo infinitas coisas, meu bem.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ A CARTA ============ -->
+    <section data-screen-label="A carta" style="padding: clamp(40px, 7vh, 90px) 24px clamp(80px, 12vh, 150px); display: flex; justify-content: center;">
+      <div data-reveal="up" style="opacity: 0; transition: opacity 1.4s cubic-bezier(.22,.61,.21,1), transform 1.4s cubic-bezier(.22,.61,.21,1); position: relative; width: min(760px, 94vw); padding: clamp(36px, 6vw, 72px); border-radius: 4px; background: linear-gradient(180deg, rgba(22,36,72,.66), rgba(12,22,48,.66)); border: 1px solid rgba(202,162,77,.3); box-shadow: 0 50px 90px -44px rgba(0,0,0,.75), inset 0 0 0 1px rgba(255,255,255,.03);">
+        <span style="position: absolute; top: 12px; left: 12px; width: 30px; height: 30px; border-top: 1.5px solid var(--gold); border-left: 1.5px solid var(--gold); border-top-left-radius: 4px;"></span>
+        <span style="position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; border-top: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); border-top-right-radius: 4px;"></span>
+        <span style="position: absolute; bottom: 12px; left: 12px; width: 30px; height: 30px; border-bottom: 1.5px solid var(--gold); border-left: 1.5px solid var(--gold); border-bottom-left-radius: 4px;"></span>
+        <span style="position: absolute; bottom: 12px; right: 12px; width: 30px; height: 30px; border-bottom: 1.5px solid var(--gold); border-right: 1.5px solid var(--gold); border-bottom-right-radius: 4px;"></span>
+        <h3 style="margin: 0 0 8px; font-family: var(--name-font); font-weight: 400; font-size: clamp(46px, 9vw, 74px); line-height: 1.1; padding-bottom: .06em; color: var(--gold-soft);">Querida Mariana,</h3>
+        <div style="display: flex; align-items: center; gap: 12px; margin: 0 0 28px;">
+          <span style="display: block; width: 44px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent);"></span>
+          <span style="display: block; width: 5px; height: 5px; background: var(--gold); transform: rotate(45deg);"></span>
+        </div>
+        <p style="margin: 0; font-family: 'EB Garamond', serif; font-size: clamp(18px, 2.5vw, 22px); line-height: 1.95; color: #d6cdb6; text-wrap: pretty;"><span style="float: left; font-family: 'Cormorant Garamond', serif; font-size: clamp(64px, 12vw, 92px); line-height: .72; padding: 6px 14px 0 0; color: var(--gold-soft);">A</span>inda nem começamos — e mesmo assim você já ocupa um espaço enorme dos meus pensamentos. Quando chegar a nossa hora, eu quero fazer tudo com calma e com verdade: te proteger e cuidar de você, estar ao seu lado nos dias bonitos e, principalmente, nos difíceis. Você merece o mundo inteiro, minha princesa — e eu quero, pelo menos, tentar te dar um pedaço dele.</p>
+      </div>
+    </section>
+
+    <!-- ============ FINAL ============ -->
+    <section data-screen-label="So o comeco" style="position: relative; min-height: 90vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: clamp(80px, 13vh, 160px) 24px;">
+      <div style="position: absolute; left: 4%; bottom: 10%; opacity: .7; transform: rotate(-14deg); pointer-events: none; z-index: 0;">
+        <dc-import name="Rosa" size="58" stem="{{ true }}" stem-height="110" hint-size="92px,180px"></dc-import>
+      </div>
+      <div style="position: absolute; right: 5%; top: 12%; opacity: .62; transform: rotate(20deg) scaleX(-1); pointer-events: none; z-index: 0;">
+        <dc-import name="Rosa" size="48" stem="{{ true }}" stem-height="84" hint-size="80px,140px"></dc-import>
+      </div>
+      <div data-reveal="scale" style="opacity: 0; transition: opacity 1.5s cubic-bezier(.22,.61,.21,1), transform 1.5s cubic-bezier(.22,.61,.21,1); position: relative; z-index: 2; padding: 12px; border-radius: 3px; background: linear-gradient(150deg, var(--gold-soft), var(--gold) 45%, var(--gold-deep)); box-shadow: 0 44px 80px -34px rgba(0,0,0,.75), inset 0 0 0 1px rgba(255,248,224,.4); margin-bottom: 48px;">
+        <div style="padding: 8px; background: #0b1733; box-shadow: inset 0 0 0 1px rgba(202,162,77,.55);">
+          <img src="assets/anel.jpg" alt="" style="display: block; width: clamp(240px, 64vw, 320px); height: auto; max-height: 70vh;">
+        </div>
+      </div>
+      <p data-reveal="up" data-delay="140" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); margin: 0 0 10px; font-family: 'EB Garamond', serif; letter-spacing: .46em; text-transform: uppercase; font-size: 12px; color: var(--gold); padding-left: .46em;">para a minha princesa</p>
+      <h2 data-reveal="up" data-delay="220" style="opacity: 0; transition: opacity 1.5s cubic-bezier(.22,.61,.21,1), transform 1.5s cubic-bezier(.22,.61,.21,1); margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 500; font-style: italic; font-size: clamp(50px, 10vw, 116px); line-height: 1.04; color: #ece2cc;">Que isto seja só o começo</h2>
+      <div data-reveal="up" data-delay="320" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); display: flex; align-items: center; gap: 16px; margin: 34px 0;">
+        <span style="display: block; width: 64px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold));"></span>
+        <span style="display: block; width: 7px; height: 7px; background: var(--gold); transform: rotate(45deg);"></span>
+        <span style="display: block; width: 64px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent);"></span>
+      </div>
+      <p data-reveal="up" data-delay="400" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); margin: 0; font-family: var(--name-font); font-size: clamp(34px, 6vw, 56px); line-height: 1.2; padding-bottom: .08em; color: var(--gold-soft);">com todo o meu carinho</p>
+      <p data-reveal="up" data-delay="480" style="opacity: 0; transition: opacity 1.3s cubic-bezier(.22,.61,.21,1), transform 1.3s cubic-bezier(.22,.61,.21,1); margin: 22px 0 0; max-width: 560px; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: clamp(20px, 3vw, 28px); line-height: 1.5; color: #e3d9c2; text-wrap: pretty;">Em breve, mais capítulos da nossa história, minha gatinha.</p>
+    </section>
+
+  </div>
+</div>
+
+<template id="__bundler_thumbnail" data-bg-color="#070f24">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="1200" height="800" fill="#070f24"></rect>
+    <g transform="translate(600 400)">
+      <circle r="150" fill="none" stroke="#caa24d" stroke-width="6"></circle>
+      <path d="M0 70 C -90 -10, -60 -110, 0 -55 C 60 -110, 90 -10, 0 70 Z" fill="#cf2236" stroke="#e7cd86" stroke-width="5"></path>
+      <text x="0" y="220" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="64" fill="#e7cd86">Mariana</text>
+    </g>
+  </svg>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;$preview&quot;: { &quot;width&quot;: 1280, &quot;height&quot;: 820 },
+  &quot;goldTone&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Dourado clássico&quot;, &quot;options&quot;: [&quot;Dourado clássico&quot;, &quot;Champanhe&quot;, &quot;Âmbar&quot;], &quot;tsType&quot;: &quot;string&quot; },
+  &quot;nameScript&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Great Vibes&quot;, &quot;options&quot;: [&quot;Great Vibes&quot;, &quot;Pinyon Script&quot;, &quot;Tangerine&quot;], &quot;tsType&quot;: &quot;string&quot; },
+  &quot;revealStyle&quot;: { &quot;editor&quot;: &quot;enum&quot;, &quot;default&quot;: &quot;Cinematográfico&quot;, &quot;options&quot;: [&quot;Suave&quot;, &quot;Cinematográfico&quot;, &quot;Dramático&quot;], &quot;tsType&quot;: &quot;string&quot; },
+  &quot;showPetals&quot;: { &quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot; }
+}">
+class Component extends DCLogic {
+  pequenosMedia = [
+    { src: 'assets/peq-01.jpg', img: true, video: false },
+    { src: 'assets/peq-02.jpg', img: true, video: false },
+    { src: 'assets/peq-03.jpg', img: true, video: false },
+    { src: 'assets/peq-05.png', img: true, video: false },
+    { src: 'assets/peq-06.jpg', img: true, video: false },
+    { src: 'assets/peq-07.jpg', img: true, video: false },
+    { src: 'assets/peq-08.jpg', img: true, video: false },
+    { src: 'assets/peq-09.jpg', img: true, video: false },
+    { src: 'assets/peq-10.jpg', img: true, video: false },
+  ];
+  buquesMedia = [
+    { src: 'assets/buque-01.jpg', img: true, video: false },
+    { src: 'assets/buque-02.jpg', img: true, video: false },
+    { src: 'assets/buque-03.jpg', img: true, video: false },
+    { src: 'assets/buque-04.jpg', img: true, video: false },
+    { src: 'assets/buque-05.jpg', img: true, video: false },
+    { src: 'assets/buque-06.jpg', img: true, video: false },
+    { src: 'assets/buque-07.jpg', img: true, video: false },
+    { src: 'assets/buque-08.jpg', img: true, video: false },
+    { src: 'assets/buque-09.jpg', img: true, video: false },
+    { src: 'assets/buque-12.jpg', img: true, video: false },
+    { src: 'assets/buque-10.mp4', img: false, video: true },
+    { src: 'assets/buque-11.mp4', img: false, video: true },
+  ];
+
+  begin = () => {
+    this.startMusic();
+    if (this._playVideos) this._playVideos();
+    const el = document.getElementById('capa');
+    if (!el) return;
+    const y = el.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  };
+
+  // ── Sistema de música ─────────────────────────────────────────────────
+  _musicDB() {
+    return new Promise((res, rej) => {
+      const r = indexedDB.open('image-slots-media', 1);
+      r.onupgradeneeded = () => { try { r.result.createObjectStore('blobs'); } catch (e) {} };
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  }
+  async _musicGet() {
+    try {
+      const d = await this._musicDB();
+      return await new Promise((res) => {
+        const t = d.transaction('blobs', 'readonly');
+        const rq = t.objectStore('blobs').get('mar-song');
+        rq.onsuccess = () => res(rq.result || null);
+        rq.onerror = () => res(null);
+      });
+    } catch (e) { return null; }
+  }
+  async _musicPut(blob) {
+    try {
+      const d = await this._musicDB();
+      await new Promise((res, rej) => {
+        const t = d.transaction('blobs', 'readwrite');
+        t.objectStore('blobs').put(blob, 'mar-song');
+        t.oncomplete = () => res(); t.onerror = () => rej(t.error);
+      });
+    } catch (e) {}
+  }
+
+  _ensureAudio() {
+    if (this._audio) return;
+    const a = document.createElement('audio');
+    a.loop = true;
+    a.preload = 'auto';
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    this._audio = a;
+    a.addEventListener('play', () => this._setMusicUI(true));
+    a.addEventListener('pause', () => this._setMusicUI(false));
+  }
+
+  async _loadSongIfAny() {
+    this._ensureAudio();
+    if (this._songLoaded) return true;
+    // Always play the album's own track (embedded when exported offline).
+    this._audio.src = (window.__resources && window.__resources.musica) || 'assets/musica.mp3';
+    this._songLoaded = true;
+    return true;
+  }
+
+  _setupAnalyser() {
+    if (this._analyser || !this._audio) return;
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      this._ctx = new Ctx();
+      const src = this._ctx.createMediaElementSource(this._audio);
+      const an = this._ctx.createAnalyser();
+      an.fftSize = 128;
+      an.smoothingTimeConstant = 0.82;
+      src.connect(an);
+      an.connect(this._ctx.destination);
+      this._analyser = an;
+      this._freq = new Uint8Array(an.frequencyBinCount);
+      this._startVisualizer();
+    } catch (e) {}
+  }
+
+  _startVisualizer() {
+    if (this._raf) return;
+    const root = document.getElementById('album');
+    const canvas = root && root.querySelector('[data-eq]');
+    if (!canvas) return;
+    this._beatGlow = root.querySelector('[data-beatglow]');
+    const cssVarEl = root;
+    const draw = () => {
+      this._raf = requestAnimationFrame(draw);
+      if (!this._analyser) return;
+      this._analyser.getByteFrequencyData(this._freq);
+      const bins = this._freq;
+      const n = bins.length;
+      // overall beat (low-mid energy) → CSS var for pulsing glow
+      let sum = 0; for (let i = 0; i < n; i++) sum += bins[i];
+      const beat = Math.min(1, (sum / n) / 140);
+      cssVarEl.style.setProperty('--beat', beat.toFixed(3));
+      if (this._beatGlow) {
+        this._beatGlow.style.opacity = (beat * 0.85).toFixed(3);
+        this._beatGlow.style.transform = 'scale(' + (1 + beat * 0.06).toFixed(3) + ')';
+      }
+
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) {
+        canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      }
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const bars = 48;
+      const gap = 3;
+      const bw = (w - gap * (bars - 1)) / bars;
+      for (let i = 0; i < bars; i++) {
+        const v = bins[Math.floor(i / bars * n)] / 255;
+        const bh = Math.max(2, v * h);
+        const x = i * (bw + gap);
+        const g = ctx.createLinearGradient(0, h, 0, h - bh);
+        g.addColorStop(0, 'rgba(138,106,38,0.25)');
+        g.addColorStop(0.6, 'rgba(202,162,77,0.85)');
+        g.addColorStop(1, 'rgba(231,205,134,1)');
+        ctx.fillStyle = g;
+        ctx.fillRect(x, h - bh, bw, bh);
+      }
+    };
+    draw();
+  }
+
+  _setMusicUI(playing) {
+    const root = document.getElementById('album');
+    if (!root) return;
+    const icon = root.querySelector('[data-music-icon]');
+    const label = root.querySelector('[data-music-label]');
+    if (icon) icon.textContent = playing ? '❚❚' : '▶';
+    if (label) label.textContent = playing ? 'tocando' : 'tocar música';
+    if (!playing) root.style.setProperty('--beat', '0');
+  }
+
+  async startMusic() {
+    this._ensureAudio();
+    const has = await this._loadSongIfAny();
+    if (!has) { this.pickMusic(); return; }
+    try { if (this._ctx && this._ctx.state === 'suspended') await this._ctx.resume(); } catch (e) {}
+    this._setupAnalyser();
+    try { await this._audio.play(); } catch (e) {}
+  }
+
+  toggleMusic = async () => {
+    this._ensureAudio();
+    if (!this._songLoaded) { const ok = await this._loadSongIfAny(); if (!ok) { this.pickMusic(); return; } }
+    if (this._audio.paused) {
+      try { if (this._ctx && this._ctx.state === 'suspended') await this._ctx.resume(); } catch (e) {}
+      this._setupAnalyser();
+      try { await this._audio.play(); } catch (e) {}
+    } else {
+      this._audio.pause();
+    }
+  };
+
+  pickMusic = () => {
+    if (!this._musicInput) {
+      const inp = document.createElement('input');
+      inp.type = 'file';
+      inp.accept = 'audio/*';
+      inp.style.display = 'none';
+      inp.addEventListener('change', async () => {
+        const f = inp.files && inp.files[0];
+        inp.value = '';
+        if (!f) return;
+        await this._musicPut(f);
+        this._songLoaded = false;
+        await this._loadSongIfAny();
+        try { if (this._ctx && this._ctx.state === 'suspended') await this._ctx.resume(); } catch (e) {}
+        this._setupAnalyser();
+        try { await this._audio.play(); } catch (e) {}
+      });
+      document.body.appendChild(inp);
+      this._musicInput = inp;
+    }
+    this._musicInput.click();
+  };
+
+  renderVals() {
+    return {
+      begin: this.begin,
+      pequenosMedia: this.pequenosMedia,
+      buquesMedia: this.buquesMedia,
+      toggleMusic: this.toggleMusic,
+    };
+  }
+
+  _bleedAction(act) {
+    const slot = document.getElementById('ph-bleed');
+    if (!slot || !slot.shadowRoot) return;
+    const btn = slot.shadowRoot.querySelector('button[data-act="' + act + '"]');
+    if (btn) { btn.click(); return; }
+    // Replace works even on an empty slot by opening its file picker directly.
+    if (act === 'replace') {
+      const input = slot.shadowRoot.querySelector('input[type="file"]');
+      if (input) input.click();
+    }
+  }
+  replaceBleed = () => this._bleedAction('replace');
+  removeBleed = () => this._bleedAction('clear');
+
+  componentDidMount() {
+    const root = document.getElementById('album');
+    if (!root) return;
+
+    // Prepare audio + visualizer; load a previously chosen song if present.
+    root.style.setProperty('--beat', '0');
+    this._ensureAudio();
+    this._loadSongIfAny();
+    this._startVisualizer();
+
+    const tones = {
+      'Dourado clássico': ['#caa24d', '#e7cd86', '#8a6a26'],
+      'Champanhe':        ['#cbb27a', '#efe2bd', '#9c8456'],
+      'Âmbar':            ['#c98a2e', '#e6b85e', '#7e5316'],
+    };
+    const g = tones[this.props.goldTone] || tones['Dourado clássico'];
+    root.style.setProperty('--gold', g[0]);
+    root.style.setProperty('--gold-soft', g[1]);
+    root.style.setProperty('--gold-deep', g[2]);
+
+    const fonts = {
+      'Great Vibes':   "'Great Vibes', cursive",
+      'Pinyon Script': "'Pinyon Script', cursive",
+      'Tangerine':     "'Tangerine', cursive",
+    };
+    root.style.setProperty('--name-font', fonts[this.props.nameScript] || fonts['Great Vibes']);
+
+    if (this.props.showPetals === false) {
+      root.querySelectorAll('[data-petals], [data-fall]').forEach((p) => { p.style.display = 'none'; });
+    }
+
+    const styleMap = {
+      'Suave':           'translateY(34px)',
+      'Cinematográfico': 'translateY(56px) scale(0.96)',
+      'Dramático':       'translateY(74px)',
+    };
+    const baseFrom = styleMap[this.props.revealStyle] || styleMap['Cinematográfico'];
+    const dirFrom = (dir) =>
+      dir === 'left' ? 'translateX(-64px)' :
+      dir === 'right' ? 'translateX(64px)' :
+      dir === 'scale' ? 'scale(0.9)' : baseFrom;
+
+    // Init every element to its from-state immediately (synchronous pass) so
+    // each one is primed to animate the moment it enters view — no per-element
+    // tick delay, which is what made the reveal feel sluggish before.
+    const initEl = (el) => {
+      if (el.dataset.marInit) return;
+      el.dataset.marInit = '1';
+      el.style.transform = dirFrom(el.getAttribute('data-reveal'));
+    };
+    root.querySelectorAll('[data-reveal]').forEach(initEl);
+
+    const reveal = (el) => {
+      const d = parseFloat(el.getAttribute('data-delay') || '0');
+      el.style.transitionDelay = d + 'ms';
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+      el.dataset.marShown = '1';
+    };
+    const check = () => {
+      this._revealRaf = null;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      root.querySelectorAll('[data-reveal]').forEach((el) => {
+        if (el.dataset.marShown) return;
+        initEl(el);
+        const r = el.getBoundingClientRect();
+        if (r.top < vh * 0.92 && r.bottom > 0) reveal(el);
+      });
+    };
+    const schedule = () => { if (!this._revealRaf) this._revealRaf = window.requestAnimationFrame(check); };
+
+    this._scrollHandler = schedule;
+    window.addEventListener('scroll', this._scrollHandler, { passive: true, capture: true });
+    window.addEventListener('resize', this._scrollHandler);
+    // rAF-driven scroll reveal feels smooth; a slow safety poll only catches
+    // late-inserted nodes (added gallery items) without burning frames.
+    check();
+    this._revealTimer = window.setInterval(schedule, 400);
+
+    // Kick the looping videos into playback. They're muted, so autoplay is
+    // allowed, but some engines still need an explicit play() nudge.
+    this._playVideos = () => {
+      root.querySelectorAll('video').forEach((v) => {
+        const ds = v.getAttribute('data-src');
+        if (ds && ds.indexOf('{{') < 0 && v.getAttribute('src') !== ds) v.setAttribute('src', ds);
+        v.muted = true;
+        v.loop = true;
+        v.playsInline = true;
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      });
+    };
+    this._playVideos();
+    setTimeout(this._playVideos, 800);
+  }
+
+  componentWillUnmount() {
+    if (this._scrollHandler) {
+      window.removeEventListener('scroll', this._scrollHandler, true);
+      window.removeEventListener('resize', this._scrollHandler);
+    }
+    if (this._revealTimer) window.clearInterval(this._revealTimer);
+    if (this._revealRaf) { cancelAnimationFrame(this._revealRaf); this._revealRaf = null; }
+    if (this._raf) { cancelAnimationFrame(this._raf); this._raf = null; }
+    if (this._audio) { try { this._audio.pause(); } catch (e) {} }
+  }
+}
+</script>
+</body>
+</html>
